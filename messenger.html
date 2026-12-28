@@ -1,0 +1,1791 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#635bff">
+<title>NETRA | Messenger</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --primary:#635bff;
+ --primary-dark:#5148e8;
+ --bg:#f5f6fb;
+ --surface:#fff;
+ --text:#192033;
+ --muted:#929bad;
+ --border:#e9ebf2;
+ --soft:#f1f0ff;
+ --shadow:0 8px 35px rgba(30,35,70,.045)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Inter,sans-serif;background:var(--bg);color:var(--text);
+ height:100vh;height:100dvh;overflow:hidden
+}
+body.dark{
+ --bg:#0c1220;--surface:#151d2d;--text:#edf2ff;
+ --muted:#929db2;--border:#283247;--soft:#292544;
+ --shadow:0 8px 35px rgba(0,0,0,.12)
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.app{display:flex;height:100%;padding:15px;gap:15px}
+.sidebar{
+ width:76px;flex-shrink:0;background:var(--surface);
+ border:1px solid var(--border);border-radius:23px;
+ display:flex;flex-direction:column;align-items:center;
+ padding:18px 10px;box-shadow:var(--shadow)
+}
+.logo{
+ width:46px;height:46px;border-radius:15px;
+ background:linear-gradient(135deg,#8178ff,#5148e8);
+ color:white;display:grid;place-items:center;
+ font-size:24px;font-weight:800;margin-bottom:35px
+}
+.nav{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.nav a{
+ width:47px;height:47px;display:grid;place-items:center;
+ border-radius:15px;color:var(--muted);font-size:19px;transition:.2s
+}
+.nav a:hover,.nav a.active{background:var(--soft);color:var(--primary)}
+.nav-bottom{margin-top:auto}
+.messenger{
+ flex:1;min-width:0;display:flex;background:var(--surface);
+ border:1px solid var(--border);border-radius:23px;
+ overflow:hidden;box-shadow:var(--shadow)
+}
+.inbox{
+ width:355px;flex-shrink:0;border-right:1px solid var(--border);
+ display:flex;flex-direction:column;min-height:0
+}
+.inbox-header{padding:27px 24px 19px}
+.top-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.top-line h1{font-size:25px;font-weight:800;letter-spacing:-1.1px}
+.new-message{
+ width:42px;height:42px;border-radius:14px;
+ background:var(--soft);color:var(--primary);border:0;font-size:16px
+}
+.search{
+ height:45px;border:1px solid var(--border);background:var(--bg);
+ border-radius:13px;display:flex;align-items:center;gap:11px;
+ padding:0 14px;color:var(--muted)
+}
+.search input{
+ border:0;outline:0;background:transparent;width:100%;
+ color:var(--text);font-size:12px
+}
+.inbox-tabs{
+ display:flex;gap:22px;padding:0 24px 16px;
+ border-bottom:1px solid var(--border)
+}
+.inbox-tabs button{
+ color:var(--muted);font-size:12px;font-weight:600;
+ border:0;background:none;padding-bottom:3px
+}
+.inbox-tabs button.selected{color:var(--primary)}
+.conversation-list{flex:1;overflow-y:auto}
+.conversation-item{
+ width:100%;display:flex;align-items:center;gap:12px;
+ padding:14px 18px;cursor:pointer;border:0;
+ border-bottom:1px solid var(--border);
+ background:transparent;color:var(--text);
+ text-align:left;transition:.2s
+}
+.conversation-item:hover,.conversation-item.active{background:var(--soft)}
+.conversation-avatar,.person-avatar,.message-avatar{
+ width:46px;height:46px;border-radius:50%;object-fit:cover;
+ background:var(--soft);display:grid;place-items:center;
+ color:var(--primary);font-weight:800;flex-shrink:0;
+ overflow:hidden;position:relative
+}
+.conversation-avatar img,.person-avatar img,.message-avatar img{
+ width:100%;height:100%;object-fit:cover;display:block
+}
+.avatar-fallback{
+ display:none;position:absolute;inset:0;align-items:center;
+ justify-content:center;background:var(--soft);
+ color:var(--primary);font-weight:800
+}
+.conversation-avatar img.avatar-broken,
+.person-avatar img.avatar-broken,
+.message-avatar img.avatar-broken{display:none}
+.conversation-avatar img.avatar-broken+.avatar-fallback,
+.person-avatar img.avatar-broken+.avatar-fallback,
+.message-avatar img.avatar-broken+.avatar-fallback{display:flex}
+.conversation-details{min-width:0;flex:1}
+.conversation-details strong{font-size:12px;display:block;margin-bottom:4px}
+.conversation-details p{
+ color:var(--muted);font-size:11px;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis
+}
+.conversation-username{font-size:9px!important;color:var(--muted);margin-bottom:5px!important}
+.conversation-meta{font-size:9px;color:var(--muted);white-space:nowrap}
+.unread-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;flex-shrink:0}
+.empty-state{
+ min-height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:25px;text-align:center
+}
+.empty-icon{
+ width:65px;height:65px;border-radius:21px;
+ display:grid;place-items:center;background:var(--soft);
+ color:var(--primary);font-size:25px;margin-bottom:17px
+}
+.empty-state h3{font-size:15px;margin-bottom:8px}
+.empty-state p{color:var(--muted);font-size:11px;line-height:1.8;max-width:230px}
+.chat-area{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.chat-header{
+ min-height:83px;padding:15px 22px;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--border)
+}
+.chat-title{display:flex;align-items:center;gap:12px;min-width:0}
+.chat-title h2{font-size:14px;font-weight:700;margin-bottom:5px}
+.chat-title p{font-size:10px;color:var(--muted)}
+.header-tools{display:flex;align-items:center;gap:8px}
+.header-tools button{
+ width:38px;height:38px;border-radius:12px;
+ background:var(--bg);color:var(--muted);border:1px solid var(--border)
+}
+.back-button{display:none}
+.active-chat-avatar{
+ width:43px;height:43px;border-radius:50%;overflow:hidden;
+ display:grid;place-items:center;background:var(--soft);
+ color:var(--primary);font-weight:800;flex-shrink:0;position:relative
+}
+.active-chat-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.active-chat-avatar img.avatar-broken{display:none}
+.messages{
+ flex:1;min-height:0;overflow-y:auto;padding:18px 22px;
+ display:flex;flex-direction:column;gap:8px
+}
+.message-row{
+ display:flex;align-items:flex-end;gap:8px;
+ max-width:min(65%,430px);width:fit-content;min-width:0
+}
+.message-row.mine{align-self:flex-end;flex-direction:row-reverse}
+.message-content{min-width:0;max-width:100%;width:fit-content}
+.message-avatar{width:27px;height:27px;font-size:10px}
+.message-avatar img{width:100%;height:100%;object-fit:cover}
+.message-bubble{
+ display:block;width:fit-content;max-width:100%;
+ padding:7px 10px;border-radius:11px 11px 11px 4px;
+ background:var(--bg);border:1px solid var(--border);
+ font-size:10.5px;line-height:1.5;overflow-wrap:anywhere;
+ word-break:break-word;white-space:pre-wrap
+}
+.message-row.mine .message-bubble{
+ background:var(--primary);color:white;
+ border-color:var(--primary);border-radius:11px 11px 4px 11px
+}
+.message-time{display:block;font-size:8px;color:var(--muted);margin-top:4px}
+.message-row.mine .message-time{color:rgba(255,255,255,.75);text-align:right}
+.date-divider{text-align:center;color:var(--muted);font-size:10px;margin:12px 0}
+.message-image{
+ display:block;width:auto;max-width:150px;max-height:150px;
+ object-fit:cover;border-radius:8px;cursor:pointer;margin-bottom:4px
+}
+.message-image-only{padding:4px!important}
+.message-image-only .message-time{padding:0 4px 2px}
+.message-sender{font-size:9px;color:var(--muted);margin:0 0 4px 3px}
+.message-row.mine .message-sender{text-align:right}
+.message-actions{display:flex;align-items:center;gap:7px;margin-top:3px;opacity:.8}
+.message-row.mine .message-actions{justify-content:flex-end}
+.delete-message{
+ border:0;background:transparent;color:var(--muted);
+ font-size:9px;padding:3px 5px;border-radius:6px
+}
+.delete-message:hover{background:var(--soft);color:#e05252}
+.delete-message:disabled{opacity:.5;cursor:not-allowed}
+.composer{
+ display:flex;align-items:center;gap:9px;padding:13px 17px;
+ border-top:1px solid var(--border);background:var(--surface)
+}
+.composer input[type="text"]{
+ flex:1;min-width:0;border:1px solid var(--border);
+ background:var(--bg);color:var(--text);border-radius:13px;
+ padding:12px 14px;outline:none;font-size:12px
+}
+.composer input:focus{border-color:var(--primary)}
+.attach-button{
+ width:40px;height:40px;border:0;border-radius:12px;
+ background:var(--soft);color:var(--primary);font-size:16px;flex-shrink:0
+}
+.send-button{
+ width:43px;height:43px;border:0;border-radius:13px;
+ background:var(--primary);color:white;font-size:15px;flex-shrink:0
+}
+.send-button:disabled,.attach-button:disabled{opacity:.5;cursor:not-allowed}
+.image-preview{
+ display:none;align-items:center;gap:10px;padding:9px 17px;
+ border-top:1px solid var(--border);background:var(--surface)
+}
+.image-preview.show{display:flex}
+.image-preview img{width:52px;height:52px;object-fit:cover;border-radius:9px}
+.image-preview span{
+ font-size:11px;color:var(--muted);flex:1;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap
+}
+.remove-image{
+ width:30px;height:30px;border:0;border-radius:9px;
+ background:var(--bg);color:#e05252
+}
+.welcome{
+ flex:1;display:flex;justify-content:center;align-items:center;
+ padding:35px 20px;text-align:center;overflow-y:auto
+}
+.welcome-content{max-width:430px;width:100%}
+.illustration{
+ width:190px;height:170px;margin:0 auto 27px;
+ position:relative;display:grid;place-items:center
+}
+.illustration-main{
+ width:125px;height:115px;border-radius:37px;
+ background:linear-gradient(145deg,#8178ff,#5148e8);
+ color:white;display:grid;place-items:center;font-size:48px;
+ transform:rotate(-7deg);box-shadow:0 20px 45px rgba(99,91,255,.25)
+}
+.float{
+ position:absolute;width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow)
+}
+.float.one{color:#ffb74d;top:8px;right:15px;transform:rotate(12deg)}
+.float.two{color:#24b47e;bottom:7px;left:13px;transform:rotate(-12deg)}
+.float.three{color:var(--primary);bottom:0;right:12px}
+.welcome h1{font-size:27px;font-weight:800;letter-spacing:-1.2px;margin-bottom:13px}
+.welcome h1 span{color:var(--primary)}
+.welcome-description{
+ font-size:13px;color:var(--muted);line-height:1.9;
+ max-width:360px;margin:0 auto 25px
+}
+.primary-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ background:linear-gradient(135deg,#746cff,#5148e8);
+ color:white;border:0;border-radius:13px;padding:14px 22px;
+ font-size:12px;font-weight:700
+}
+.welcome-note{margin-top:21px;color:var(--muted);font-size:10px}
+.welcome-note i{color:#24b47e;margin-right:5px}
+.info-panel{
+ width:225px;flex-shrink:0;border-left:1px solid var(--border);
+ padding:25px 19px;overflow-y:auto
+}
+.info-panel h3{font-size:13px;margin-bottom:20px}
+.info-card{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:15px;padding:16px;margin-bottom:13px
+}
+.info-icon{
+ width:34px;height:34px;border-radius:11px;
+ background:var(--soft);color:var(--primary);
+ display:grid;place-items:center;margin-bottom:12px
+}
+.info-card h4{font-size:11px;margin-bottom:7px}
+.info-card p{font-size:10px;color:var(--muted);line-height:1.7}
+.profile-card{text-align:center;padding:20px 12px}
+.profile-card .profile-avatar{
+ width:85px;height:85px;border-radius:50%;overflow:hidden;
+ margin:0 auto 13px;background:var(--soft);
+ display:grid;place-items:center;color:var(--primary);
+ font-size:27px;font-weight:800
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-card h4{font-size:13px;margin-bottom:5px}
+.profile-card .profile-username{font-size:10px;color:var(--primary);margin-bottom:12px}
+.profile-card .profile-bio{font-size:10px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+.profile-link{
+ display:block;margin-top:14px;padding:10px;
+ border-radius:10px;background:var(--soft);
+ color:var(--primary);font-size:10px;font-weight:700
+}
+.mobile-nav{display:none}
+.modal{
+ position:fixed;inset:0;background:rgba(10,15,30,.55);
+ z-index:50;display:none;align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;max-width:430px;max-height:85vh;overflow:auto;
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:20px;padding:22px;box-shadow:var(--shadow)
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:18px}
+.close-modal{
+ border:0;background:var(--bg);color:var(--muted);
+ width:35px;height:35px;border-radius:10px
+}
+.modal-search{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid var(--border);background:var(--bg);
+ color:var(--text);outline:none;font-size:12px
+}
+.people-results{margin-top:12px}
+.person-result{
+ display:flex;align-items:center;gap:12px;padding:12px 5px;
+ border-bottom:1px solid var(--border);cursor:pointer;
+ width:100%;background:transparent;border-top:0;
+ border-left:0;border-right:0;color:var(--text)
+}
+.person-result:hover{background:var(--soft)}
+.person-result strong{font-size:12px;display:block;margin-bottom:4px}
+.person-result small{font-size:10px;color:var(--muted)}
+.status-message,.chat-status{font-size:11px;color:var(--muted);padding:15px;text-align:center}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+ background:#20283a;color:white;padding:12px 18px;
+ border-radius:12px;font-size:12px;z-index:100;
+ display:none;max-width:90%;text-align:center
+}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media(max-width:1100px){
+ .info-panel{display:none}
+ .inbox{width:320px}
+}
+@media(max-width:750px){
+ .app{padding:0;flex-direction:column;gap:0}
+ .sidebar{display:none}
+ .messenger{flex:1;border:0;border-radius:0;box-shadow:none;min-height:0}
+ .inbox{width:100%;border:0}
+ .chat-area{display:none}
+ .chat-header{min-height:70px;padding:12px 15px}
+ .inbox-header{padding:22px 20px 18px}
+ .top-line h1{font-size:24px}
+ .mobile-nav{
+  height:65px;flex-shrink:0;display:flex;align-items:center;
+  justify-content:space-around;background:var(--surface);
+  border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)
+ }
+ .mobile-nav a{
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:13px;font-size:19px;color:var(--muted)
+ }
+ .mobile-nav a.active{color:var(--primary);background:var(--soft)}
+ body.chat-open .inbox{display:none}
+ body.chat-open .chat-area{display:flex}
+ body.chat-open .mobile-nav{display:none}
+ .back-button{display:grid}
+ .messages{padding:15px 11px;gap:7px}
+ .message-row{max-width:85%}
+ .message-bubble{font-size:10px;padding:6px 9px}
+ .message-image{max-width:135px;max-height:135px}
+ .composer{padding:9px}
+}
+@media(max-width:380px){
+ .welcome h1{font-size:22px}
+ .welcome-description{font-size:12px}
+ .illustration{transform:scale(.8);margin-bottom:5px}
+ .inbox-header{padding:18px 15px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <a href="HomePage.html" class="logo">N</a>
+ <nav class="nav">
+  <a href="HomePage.html"><i class="fa-solid fa-house"></i></a>
+  <a href="Newspage.html"><i class="fa-solid fa-newspaper"></i></a>
+  <a href="Friendspage.html"><i class="fa-solid fa-user-group"></i></a>
+  <a href="Videos.html"><i class="fa-solid fa-play"></i></a>
+  <a href="Watch page.html"><i class="fa-solid fa-clapperboard"></i></a>
+  <a href="Messagner.html" class="active"><i class="fa-solid fa-message"></i></a>
+  <a href="Storepage.html"><i class="fa-solid fa-store"></i></a>
+  <a href="Group page.html"><i class="fa-solid fa-people-group"></i></a>
+  <a href="Notification.html"><i class="fa-solid fa-bell"></i></a>
+ </nav>
+ <div class="nav nav-bottom">
+  <a href="Settings.html"><i class="fa-solid fa-gear"></i></a>
+  <a href="Profile Page.html"><i class="fa-solid fa-circle-user"></i></a>
+ </div>
+</aside>
+
+<main class="messenger">
+
+<section class="inbox">
+ <div class="inbox-header">
+  <div class="top-line">
+   <h1>Messages</h1>
+   <button class="new-message" id="newMessage"><i class="fa-solid fa-pen-to-square"></i></button>
+  </div>
+  <div class="search">
+   <i class="fa-solid fa-magnifying-glass"></i>
+   <input type="search" id="chatSearch" placeholder="Search conversations..." autocomplete="off">
+  </div>
+ </div>
+
+ <div class="inbox-tabs">
+  <button class="selected" data-filter="all">All messages</button>
+  <button data-filter="unread">Unread <span id="unreadTotal"></span></button>
+ </div>
+
+ <div class="conversation-list" id="conversationList">
+  <div class="empty-state">
+   <div class="empty-icon"><i class="fa-regular fa-comments"></i></div>
+   <h3>Your inbox is empty</h3>
+   <p>Start a conversation with someone on Netra.</p>
+  </div>
+ </div>
+</section>
+
+<section class="chat-area" id="chatArea">
+
+ <header class="chat-header">
+  <div class="chat-title">
+   <button class="header-tools back-button" id="backButton"><i class="fa-solid fa-arrow-left"></i></button>
+   <div class="active-chat-avatar" id="activeAvatar">N</div>
+   <div>
+    <h2 id="activeName">Netra Messenger</h2>
+    <p id="activeStatus">Your private communication space</p>
+   </div>
+  </div>
+
+  <div class="header-tools">
+   <button id="chatFindButton" title="Find people"><i class="fa-solid fa-user-plus"></i></button>
+   <button onclick="location.href='Settings.html'" title="Settings"><i class="fa-solid fa-gear"></i></button>
+  </div>
+ </header>
+
+ <div class="welcome" id="welcomeScreen">
+  <div class="welcome-content">
+   <div class="illustration">
+    <div class="illustration-main"><i class="fa-solid fa-comments"></i></div>
+    <div class="float one"><i class="fa-solid fa-heart"></i></div>
+    <div class="float two"><i class="fa-solid fa-paper-plane"></i></div>
+    <div class="float three"><i class="fa-solid fa-face-smile"></i></div>
+   </div>
+   <h1>Good conversations<br>start on <span>Netra.</span></h1>
+   <p class="welcome-description">Connect with people, share ideas and build meaningful relationships.</p>
+   <button class="primary-btn" id="findPeopleButton"><i class="fa-solid fa-user-plus"></i> Find people on Netra</button>
+   <p class="welcome-note"><i class="fa-solid fa-lock"></i> Your private space for conversations.</p>
+  </div>
+ </div>
+
+ <div class="messages hidden" id="messages"></div>
+
+ <div class="image-preview" id="imagePreview">
+  <img id="previewImage" alt="Selected image preview">
+  <span id="previewName">Image selected</span>
+  <button type="button" class="remove-image" id="removeImage" title="Remove image"><i class="fa-solid fa-xmark"></i></button>
+ </div>
+
+ <form class="composer hidden" id="messageForm">
+  <input type="file" id="imageInput" accept="image/*" hidden>
+  <button type="button" class="attach-button" id="attachButton" title="Attach image"><i class="fa-solid fa-image"></i></button>
+  <input id="messageInput" type="text" placeholder="Write a message..." maxlength="4000" autocomplete="off">
+  <button class="send-button" id="sendButton" type="submit" title="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+ </form>
+
+</section>
+
+<aside class="info-panel" id="infoPanel">
+ <h3 id="infoPanelTitle">Messenger</h3>
+
+ <div id="profileInformation">
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-lock"></i></div>
+   <h4>Private conversations</h4>
+   <p>Messages are shared with the people in the conversation.</p>
+  </div>
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-bolt"></i></div>
+   <h4>Real-time messaging</h4>
+   <p>New messages appear automatically when they are sent.</p>
+  </div>
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-image"></i></div>
+   <h4>Share photos</h4>
+   <p>Send pictures directly in your conversations.</p>
+  </div>
+ </div>
+</aside>
+
+</main>
+
+<nav class="mobile-nav">
+ <a href="HomePage.html"><i class="fa-solid fa-house"></i></a>
+ <a href="Friendspage.html"><i class="fa-solid fa-user-group"></i></a>
+ <a href="Videos.html"><i class="fa-solid fa-play"></i></a>
+ <a href="Messagner.html" class="active"><i class="fa-solid fa-message"></i></a>
+ <a href="Notification.html"><i class="fa-solid fa-bell"></i></a>
+ <a href="Settings.html"><i class="fa-solid fa-gear"></i></a>
+</nav>
+
+</div>
+
+<div class="modal" id="peopleModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Find people</h2>
+   <button class="close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <input class="modal-search" id="peopleSearch" type="search" placeholder="Search by name..." autocomplete="off">
+  <div class="people-results" id="peopleResults">
+   <div class="status-message">Search for a Netra account to start a conversation.</div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import "./js/netra.js";
+
+const $ = id => document.getElementById(id);
+
+let Netra = null;
+let currentUser = null;
+let currentProfile = {};
+let conversations = [];
+let activeChatId = "";
+let activeChatUser = null;
+let stopChatList = null;
+let stopMessages = null;
+let stopPublicProfile = null;
+let stopPrivateProfile = null;
+let activeFilter = "all";
+let peopleSearchTimer = null;
+let toastTimer = null;
+let selectedImage = null;
+let previewObjectUrl = "";
+let authListenerAttached = false;
+let startupVersion = 0;
+
+const profileCache = {};
+
+const escapeHTML = value =>
+ String(value ?? "").replace(/[&<>"']/g,char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+
+function showToast(message){
+ $("toast").textContent = message;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>$("toast").classList.remove("show"),3500);
+}
+
+function showStatus(message){
+ $("conversationList").innerHTML =
+  `<div class="status-message">${escapeHTML(message)}</div>`;
+}
+
+function getTimestamp(value){
+ if(!value) return null;
+ if(typeof value.toDate === "function") return value.toDate();
+ const date = new Date(value);
+ return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatTime(value){
+ const date = getTimestamp(value);
+ return date ? date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : "";
+}
+
+function formatDate(value){
+ const date = getTimestamp(value);
+ if(!date) return "";
+ const today = new Date();
+ if(date.toDateString() === today.toDateString()) return formatTime(date);
+ return date.toLocaleDateString([],{day:"numeric",month:"short"});
+}
+
+function getName(profile={},user=null){
+ return profile.name ||
+  [profile.firstName,profile.lastName].filter(Boolean).join(" ") ||
+  profile.displayName || profile.fullName || user?.displayName || "Netra Member";
+}
+
+function getUsername(profile={}){
+ let username = profile.username || profile.userName || profile.handle || "";
+ username = String(username).trim();
+ if(username && !username.startsWith("@")) username = "@" + username;
+ return username;
+}
+
+function normalizePhoto(value){
+ if(!value) return "";
+ if(typeof value === "object"){
+  value = value.secure_url || value.url || value.src ||
+   value.imageUrl || value.downloadURL || "";
+ }
+ if(typeof value !== "string") return "";
+ const photo = value.trim();
+ if(photo.startsWith("https://") || photo.startsWith("http://") ||
+    photo.startsWith("data:image/")) return photo;
+ return "";
+}
+
+function getPhoto(profile={},user=null){
+ const sources = [
+  profile,profile.profile || {},profile.personalInfo || {},
+  profile.userProfile || {},user || {}
+ ];
+
+ const fields = [
+  "profilePicture","profilePictureUrl","profilePhoto","profilePic",
+  "profile_pic","profile_picture","photoURL","photoUrl","avatarUrl",
+  "imageUrl","pictureUrl","profileImage","profileImageUrl","photo",
+  "picture","avatar","image"
+ ];
+
+ for(const source of sources){
+  for(const field of fields){
+   const photo = normalizePhoto(source?.[field]);
+   if(photo) return photo;
+  }
+ }
+ return "";
+}
+
+function avatarMarkup(name,photo,className="conversation-avatar"){
+ const safeName = escapeHTML(name || "Netra Member");
+ const initial = escapeHTML((name || "N").trim().charAt(0).toUpperCase());
+ const safePhoto = normalizePhoto(photo);
+
+ if(safePhoto){
+  return `
+   <div class="${className}">
+    <img src="${escapeHTML(safePhoto)}" alt="${safeName}" loading="lazy"
+     onerror="this.classList.add('avatar-broken')">
+    <span class="avatar-fallback">${initial}</span>
+   </div>`;
+ }
+
+ return `<div class="${className}"><span>${initial}</span></div>`;
+}
+
+/* =================================================
+   LOAD REAL USER PROFILES
+================================================= */
+
+async function getRealProfile(uid){
+ if(!uid || !currentUser) return {
+  uid,name:"Netra Member",username:"",profileImage:"",bio:""
+ };
+
+ if(profileCache[uid]) return profileCache[uid];
+
+ const tools = Netra.firestore;
+ let publicData = {};
+ let privateData = {};
+ let cachedData = {};
+
+ try{
+  const result = await tools.getDoc(
+   tools.doc(Netra.db,"publicProfiles",uid)
+  );
+  if(result.exists()) publicData = result.data();
+ }catch(error){
+  console.warn("Public profile lookup:",error);
+ }
+
+ if(uid === currentUser.uid){
+  try{
+   const result = await tools.getDoc(
+    tools.doc(Netra.db,"users",uid)
+   );
+   if(result.exists()) privateData = result.data();
+  }catch(error){
+   console.warn("Private profile lookup:",error);
+  }
+
+  try{
+   const saved = localStorage.getItem(`netraUser_${uid}`);
+   if(saved) cachedData = JSON.parse(saved);
+  }catch(error){
+   console.warn("Local profile lookup:",error);
+  }
+ }
+
+ const combined = {...cachedData,...privateData,...publicData};
+
+ const profile = {
+  uid,
+  name:getName(combined,uid === currentUser.uid ? currentUser : null),
+  username:getUsername(combined),
+  profileImage:getPhoto(publicData) ||
+   getPhoto(privateData) ||
+   getPhoto(cachedData) ||
+   (uid === currentUser.uid ? normalizePhoto(currentUser.photoURL) : ""),
+  bio:combined.bio || combined.about || combined.description || ""
+ };
+
+ profileCache[uid] = profile;
+ return profile;
+}
+
+function getOtherParticipant(chat){
+ const otherUid = (chat.participants || []).find(uid=>uid !== currentUser.uid);
+ if(!otherUid) return null;
+
+ const cached = profileCache[otherUid];
+
+ return {
+  uid:otherUid,
+  name:cached?.name || chat.participantNames?.[otherUid] || "Netra Member",
+  username:cached?.username || "",
+  photo:cached?.profileImage ||
+   normalizePhoto(chat.participantPhotos?.[otherUid]) || "",
+  bio:cached?.bio || "",
+  unread:Number(chat.unreadCounts?.[currentUser.uid] || 0)
+ };
+}
+
+function getUnreadTotal(){
+ return conversations.reduce((total,chat)=>
+  total + Number(chat.unreadCounts?.[currentUser.uid] || 0),0);
+}
+
+function showEmptyInbox(){
+ $("conversationList").innerHTML = `
+  <div class="empty-state">
+   <div class="empty-icon"><i class="fa-regular fa-comments"></i></div>
+   <h3>${activeFilter === "unread" ? "No unread messages" : "Your inbox is empty"}</h3>
+   <p>${activeFilter === "unread" ? "You are all caught up." : "Start a conversation with someone on Netra."}</p>
+  </div>`;
+}
+
+function renderConversations(){
+ const container = $("conversationList");
+ const term = $("chatSearch").value.trim().toLowerCase();
+
+ const list = conversations.filter(chat=>{
+  const person = getOtherParticipant(chat);
+  if(!person) return false;
+  if(activeFilter === "unread" && person.unread <= 0) return false;
+
+  return !term ||
+   person.name.toLowerCase().includes(term) ||
+   person.username.toLowerCase().includes(term) ||
+   String(chat.lastMessage || "").toLowerCase().includes(term);
+ });
+
+ const unreadTotal = getUnreadTotal();
+ $("unreadTotal").textContent = unreadTotal ? `(${unreadTotal})` : "";
+
+ if(!list.length){
+  if(!conversations.length && activeFilter === "all" && !term){
+   showEmptyInbox();
+  }else{
+   container.innerHTML = `<div class="status-message">${
+    activeFilter === "unread" ? "No unread conversations." :
+    term ? "No conversations match your search." : "No conversations found."
+   }</div>`;
+  }
+  return;
+ }
+
+ container.innerHTML = list.map(chat=>{
+  const person = getOtherParticipant(chat);
+  const preview = chat.lastSender === currentUser.uid
+   ? `You: ${chat.lastMessage || "Start a conversation"}`
+   : chat.lastMessage || "Start a conversation";
+
+  return `
+   <button class="conversation-item ${activeChatId === chat.id ? "active" : ""}"
+    type="button" data-chat-id="${escapeHTML(chat.id)}">
+
+    ${avatarMarkup(person.name,person.photo)}
+
+    <div class="conversation-details">
+     <strong>${escapeHTML(person.name)}</strong>
+     ${person.username ? `<p class="conversation-username">${escapeHTML(person.username)}</p>` : ""}
+     <p>${escapeHTML(preview)}</p>
+    </div>
+
+    <span class="conversation-meta">${escapeHTML(formatDate(chat.updatedAt))}</span>
+    ${person.unread > 0 ? '<span class="unread-dot"></span>' : ""}
+   </button>`;
+ }).join("");
+
+ container.querySelectorAll("[data-chat-id]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const chat = conversations.find(item=>item.id === button.dataset.chatId);
+   if(chat) openChat(chat.id,getOtherParticipant(chat));
+  });
+ });
+}
+
+async function refreshConversationProfiles(){
+ if(!currentUser) return;
+
+ const uids = [...new Set(
+  conversations.map(chat=>
+   (chat.participants || []).find(uid=>uid !== currentUser.uid)
+  ).filter(Boolean)
+ )];
+
+ await Promise.all(uids.map(uid=>getRealProfile(uid)));
+ renderConversations();
+
+ if(activeChatUser){
+  const latest = profileCache[activeChatUser.uid];
+  if(latest){
+   activeChatUser = {
+    ...activeChatUser,
+    name:latest.name,
+    username:latest.username,
+    photo:latest.profileImage,
+    bio:latest.bio
+   };
+   setHeader(activeChatUser);
+   renderProfilePanel(activeChatUser);
+  }
+ }
+}
+
+/* =================================================
+   SELECTED USER PROFILE DISPLAY
+================================================= */
+
+function setHeader(person){
+ $("activeName").textContent = person.name || "Netra Member";
+ $("activeStatus").textContent =
+  person.username || "NETRA member";
+
+ const avatar = $("activeAvatar");
+ avatar.innerHTML = "";
+
+ const photo = normalizePhoto(person.photo);
+
+ if(photo){
+  const image = document.createElement("img");
+  image.src = photo;
+  image.alt = person.name || "Profile picture";
+  image.onerror = ()=>{
+   image.remove();
+   avatar.textContent = (person.name || "N").charAt(0).toUpperCase();
+  };
+  avatar.appendChild(image);
+ }else{
+  avatar.textContent = (person.name || "N").charAt(0).toUpperCase();
+ }
+}
+
+function renderProfilePanel(person){
+ const photo = normalizePhoto(person.photo);
+ const initial = escapeHTML((person.name || "N").charAt(0).toUpperCase());
+
+ $("infoPanelTitle").textContent = "Profile";
+
+ $("profileInformation").innerHTML = `
+  <div class="info-card profile-card">
+   <div class="profile-avatar">
+    ${photo
+     ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(person.name)}" onerror="this.remove()">`
+     : initial}
+   </div>
+   <h4>${escapeHTML(person.name || "Netra Member")}</h4>
+   <div class="profile-username">
+    ${escapeHTML(person.username || "NETRA member")}
+   </div>
+   <p class="profile-bio">
+    ${escapeHTML(person.bio || "Connect and share meaningful conversations on NETRA.")}
+   </p>
+   <a class="profile-link" href="Profile Page.html?uid=${encodeURIComponent(person.uid)}">
+    <i class="fa-solid fa-user"></i> View profile
+   </a>
+  </div>
+
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-lock"></i></div>
+   <h4>Private conversation</h4>
+   <p>Your messages are shared with the people in this conversation.</p>
+  </div>
+ `;
+}
+
+function resetProfilePanel(){
+ $("infoPanelTitle").textContent = "Messenger";
+ $("profileInformation").innerHTML = `
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-lock"></i></div>
+   <h4>Private conversations</h4>
+   <p>Messages are shared with the people in the conversation.</p>
+  </div>
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-bolt"></i></div>
+   <h4>Real-time messaging</h4>
+   <p>New messages appear automatically when they are sent.</p>
+  </div>
+  <div class="info-card">
+   <div class="info-icon"><i class="fa-solid fa-image"></i></div>
+   <h4>Share photos</h4>
+   <p>Send pictures directly in your conversations.</p>
+  </div>`;
+}
+
+function showChatInterface(person){
+ activeChatUser = person;
+ setHeader(person);
+ renderProfilePanel(person);
+
+ $("welcomeScreen").classList.add("hidden");
+ $("messages").classList.remove("hidden");
+ $("messageForm").classList.remove("hidden");
+ $("messages").innerHTML = '<div class="chat-status">Loading messages...</div>';
+
+ document.body.classList.add("chat-open");
+}
+
+function stopCurrentMessages(){
+ if(stopMessages){
+  stopMessages();
+  stopMessages = null;
+ }
+}
+
+function stopProfileListeners(){
+ if(stopPublicProfile){
+  stopPublicProfile();
+  stopPublicProfile = null;
+ }
+ if(stopPrivateProfile){
+  stopPrivateProfile();
+  stopPrivateProfile = null;
+ }
+}
+
+function listenToActiveProfile(uid){
+ stopProfileListeners();
+ if(!uid || !Netra || !currentUser) return;
+
+ const tools = Netra.firestore;
+
+ const updateProfile = async()=>{
+  if(!currentUser || !activeChatUser || activeChatUser.uid !== uid) return;
+
+  delete profileCache[uid];
+
+  try{
+   const latest = await getRealProfile(uid);
+   if(!activeChatUser || activeChatUser.uid !== uid) return;
+
+   activeChatUser = {
+    ...activeChatUser,
+    name:latest.name,
+    username:latest.username,
+    photo:latest.profileImage,
+    bio:latest.bio
+   };
+
+   setHeader(activeChatUser);
+   renderProfilePanel(activeChatUser);
+   renderConversations();
+  }catch(error){
+   console.warn("Profile refresh error:",error);
+  }
+ };
+
+ try{
+  stopPublicProfile = tools.onSnapshot(
+   tools.doc(Netra.db,"publicProfiles",uid),
+   updateProfile,
+   error=>console.warn("Public profile listener:",error)
+  );
+ }catch(error){
+  console.warn("Could not listen to public profile:",error);
+ }
+
+ if(uid === currentUser.uid){
+  try{
+   stopPrivateProfile = tools.onSnapshot(
+    tools.doc(Netra.db,"users",uid),
+    updateProfile,
+    error=>console.warn("Private profile listener:",error)
+   );
+  }catch(error){
+   console.warn("Could not listen to private profile:",error);
+  }
+ }
+}
+
+/* =================================================
+   MARK CONVERSATION AS READ
+   FIX: UPDATE unreadCounts AND updatedAt TOGETHER
+================================================= */
+
+async function markChatRead(chatId, unreadCount = 0) {
+  if (Number(unreadCount) <= 0) return;
+
+  try {
+    const tools = Netra.firestore;
+
+    await tools.updateDoc(
+      tools.doc(Netra.db, "chats", chatId),
+      {
+        [`unreadCounts.${currentUser.uid}`]: 0,
+        updatedAt: tools.serverTimestamp()
+      }
+    );
+  } catch (error) {
+    console.error("NETRA read status error:", error);
+  }
+}
+
+
+/* =================================================
+   RENDER MESSAGES WITH PROFILE PHOTOS
+================================================= */
+
+function renderMessages(snapshot){
+ const container = $("messages");
+ if(!container) return;
+
+ if(snapshot.empty){
+  container.innerHTML = `
+   <div class="chat-status">
+    This is the beginning of your conversation. Say hello!
+   </div>`;
+  return;
+ }
+
+ let previousDate = "";
+
+ container.innerHTML = snapshot.docs.map(messageDoc=>{
+  const message = messageDoc.data();
+  const mine = message.senderId === currentUser.uid;
+  const date = getTimestamp(message.createdAt);
+
+  const dateLabel = date ? date.toLocaleDateString([],{
+   day:"numeric",month:"long",year:"numeric"
+  }) : "";
+
+  let divider = "";
+  if(dateLabel && dateLabel !== previousDate){
+   divider = `<div class="date-divider">${escapeHTML(dateLabel)}</div>`;
+   previousDate = dateLabel;
+  }
+
+  const senderProfile = mine
+   ? profileCache[currentUser.uid]
+   : profileCache[activeChatUser?.uid];
+
+  const senderName = mine
+   ? getName(currentProfile,currentUser)
+   : senderProfile?.name || message.senderName || activeChatUser?.name || "Netra Member";
+
+  const senderPhoto = senderProfile?.profileImage ||
+   (mine ? getPhoto(currentProfile,currentUser) : activeChatUser?.photo) || "";
+
+  const text = message.text || "";
+  const imageUrl = normalizePhoto(message.imageUrl);
+
+  const image = imageUrl ? `
+   <img class="message-image" src="${escapeHTML(imageUrl)}"
+    alt="Shared image" loading="lazy" data-image-open="true">
+  ` : "";
+
+  const bubbleClass = imageUrl && !text
+   ? "message-bubble message-image-only"
+   : "message-bubble";
+
+  const deleteButton = mine ? `
+   <div class="message-actions">
+    <button type="button" class="delete-message"
+     data-delete-message="${escapeHTML(messageDoc.id)}"
+     title="Delete your message">
+     <i class="fa-regular fa-trash-can"></i> Delete
+    </button>
+   </div>` : "";
+
+  return `
+   ${divider}
+   <div class="message-row ${mine ? "mine" : ""}">
+    ${!mine ? avatarMarkup(senderName,senderPhoto,"message-avatar") : ""}
+    <div class="message-content">
+     ${!mine ? `<div class="message-sender">${escapeHTML(senderName)}</div>` : ""}
+     <div class="${bubbleClass}">
+      ${image}
+      ${text ? `<div>${escapeHTML(text).replace(/\n/g,"<br>")}</div>` : ""}
+      <span class="message-time">${escapeHTML(formatTime(message.createdAt))}</span>
+     </div>
+     ${deleteButton}
+    </div>
+   </div>`;
+ }).join("");
+
+ container.querySelectorAll("[data-image-open]").forEach(image=>{
+  image.addEventListener("click",()=>{
+   window.open(image.src,"_blank","noopener,noreferrer");
+  });
+ });
+
+ container.querySelectorAll("[data-delete-message]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   deleteOwnMessage(button.dataset.deleteMessage,button);
+  });
+ });
+
+ container.scrollTop = container.scrollHeight;
+}
+
+/* =================================================
+   DELETE OWN MESSAGE
+================================================= */
+
+async function deleteOwnMessage(messageId,button){
+ const chatId = activeChatId;
+ if(!chatId || !messageId) return;
+
+ if(!window.confirm("Delete this message? This action cannot be undone.")) return;
+
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Deleting...';
+
+ try{
+  const tools = Netra.firestore;
+  const messageRef = tools.doc(Netra.db,"chats",chatId,"messages",messageId);
+  const messageSnapshot = await tools.getDoc(messageRef);
+
+  if(!messageSnapshot.exists()){
+   showToast("This message has already been deleted.");
+   return;
+  }
+
+  if(messageSnapshot.data().senderId !== currentUser.uid){
+   showToast("You can only delete messages you sent.");
+   return;
+  }
+
+  await tools.deleteDoc(messageRef);
+  showToast("Your message has been deleted.");
+
+ }catch(error){
+  console.error("NETRA delete message error:",error);
+  showToast(error.code === "permission-denied"
+   ? "You do not have permission to delete this message. Check your Firestore rules."
+   : "Could not delete the message. Please try again.");
+ }finally{
+  if(button.isConnected){
+   button.disabled = false;
+   button.innerHTML = '<i class="fa-regular fa-trash-can"></i> Delete';
+  }
+ }
+}
+
+/* =================================================
+   OPEN CHAT
+================================================= */
+
+async function openChat(chatId,person){
+ if(!person || !currentUser) return;
+
+ activeChatId = chatId;
+ stopCurrentMessages();
+
+ const fullProfile = await getRealProfile(person.uid);
+
+ person = {
+  ...person,
+  name:fullProfile.name || person.name,
+  username:fullProfile.username || person.username,
+  photo:fullProfile.profileImage || person.photo,
+  bio:fullProfile.bio || person.bio
+ };
+
+ showChatInterface(person);
+ listenToActiveProfile(person.uid);
+ renderConversations();
+
+ await markChatRead(chatId,person.unread || 0);
+
+ try{
+  const tools = Netra.firestore;
+  const messagesRef = tools.collection(Netra.db,"chats",chatId,"messages");
+  const messagesQuery = tools.query(messagesRef,tools.orderBy("createdAt","asc"));
+
+  stopMessages = tools.onSnapshot(messagesQuery,renderMessages,error=>{
+   console.error("NETRA message listener:",error);
+   $("messages").innerHTML = `
+    <div class="chat-status">
+     Unable to load messages. Check your connection and Firestore permissions.
+    </div>`;
+  });
+ }catch(error){
+  console.error(error);
+  $("messages").innerHTML = '<div class="chat-status">Could not open this conversation.</div>';
+ }
+}
+
+/* =================================================
+   CLOUDINARY IMAGE UPLOAD
+================================================= */
+
+async function uploadChatImage(file){
+ if(typeof Netra.uploadMedia !== "function"){
+  throw new Error("NETRA image uploader is unavailable. Check js/netra.js.");
+ }
+
+ const result = await Netra.uploadMedia(file,"messages");
+
+ let imageUrl = typeof result === "string" ? result :
+  result?.secure_url || result?.url ||
+  result?.data?.secure_url || result?.data?.url ||
+  result?.data?.result?.secure_url || "";
+
+ if(!imageUrl) throw new Error("Cloudinary did not return an image URL.");
+ if(!imageUrl.startsWith("https://")) throw new Error("The uploaded image URL must use HTTPS.");
+
+ return imageUrl;
+}
+
+/* =================================================
+   SEND MESSAGE
+================================================= */
+
+async function sendMessage(event){
+ event.preventDefault();
+
+ const input = $("messageInput");
+ const button = $("sendButton");
+ const text = input.value.trim();
+ const file = selectedImage;
+
+ if(!text && !file) return;
+ if(!activeChatId || !activeChatUser) return;
+
+ if(text.length > 4000){
+  showToast("Your message is too long.");
+  return;
+ }
+
+ if(file && file.size > 8*1024*1024){
+  showToast("Choose an image smaller than 8 MB.");
+  return;
+ }
+
+ button.disabled = true;
+ $("attachButton").disabled = true;
+
+ try{
+  let imageUrl = "";
+  if(file){
+   showToast("Uploading your image...");
+   imageUrl = await uploadChatImage(file);
+  }
+
+  const tools = Netra.firestore;
+  const chatId = activeChatId;
+  const recipientUid = activeChatUser.uid;
+
+  const chatRef = tools.doc(Netra.db,"chats",chatId);
+  const messageRef = tools.doc(tools.collection(Netra.db,"chats",chatId,"messages"));
+  const batch = tools.writeBatch(Netra.db);
+
+  const messageData = {
+   senderId:currentUser.uid,
+   senderName:getName(currentProfile,currentUser),
+   text,
+   createdAt:tools.serverTimestamp()
+  };
+
+  if(imageUrl) messageData.imageUrl = imageUrl;
+
+  batch.set(messageRef,messageData);
+
+  batch.update(chatRef,{
+   lastMessage:text || (imageUrl ? "📷 Photo" : ""),
+   lastSender:currentUser.uid,
+   updatedAt:tools.serverTimestamp(),
+   [`unreadCounts.${recipientUid}`]:tools.increment(1)
+  });
+
+  await batch.commit();
+
+  input.value = "";
+  clearSelectedImage();
+  input.focus();
+  showToast("Message sent.");
+
+ }catch(error){
+  console.error("NETRA send message error:",error);
+  showToast(error.message || "Message could not be sent.");
+ }finally{
+  button.disabled = false;
+  $("attachButton").disabled = false;
+ }
+}
+
+/* =================================================
+   IMAGE PREVIEW
+================================================= */
+
+function clearSelectedImage(){
+ selectedImage = null;
+ $("imageInput").value = "";
+ $("imagePreview").classList.remove("show");
+ $("previewImage").src = "";
+ $("previewName").textContent = "";
+
+ if(previewObjectUrl){
+  URL.revokeObjectURL(previewObjectUrl);
+  previewObjectUrl = "";
+ }
+}
+
+function selectImage(file){
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")){
+  showToast("Please select an image file.");
+  return;
+ }
+
+ if(file.size > 8*1024*1024){
+  showToast("Choose an image smaller than 8 MB.");
+  return;
+ }
+
+ clearSelectedImage();
+ selectedImage = file;
+ previewObjectUrl = URL.createObjectURL(file);
+ $("previewImage").src = previewObjectUrl;
+ $("previewName").textContent = file.name;
+ $("imagePreview").classList.add("show");
+}
+
+/* =================================================
+   FIND PEOPLE
+================================================= */
+
+function showPeopleModal(){
+ $("peopleModal").classList.add("show");
+ $("peopleSearch").value = "";
+ $("peopleResults").innerHTML = `
+  <div class="status-message">Enter a name to find people on Netra.</div>`;
+ $("peopleSearch").focus();
+}
+
+function closePeopleModal(){
+ $("peopleModal").classList.remove("show");
+}
+
+function searchPeople(term){
+ clearTimeout(peopleSearchTimer);
+ peopleSearchTimer = setTimeout(()=>loadPeople(term.trim()),350);
+}
+
+async function loadPeople(term){
+ const results = $("peopleResults");
+
+ if(term.length < 2){
+  results.innerHTML = '<div class="status-message">Type at least two letters to search.</div>';
+  return;
+ }
+
+ results.innerHTML = '<div class="status-message">Searching Netra members...</div>';
+
+ try{
+  const tools = Netra.firestore;
+  const snapshot = await tools.getDocs(tools.collection(Netra.db,"publicProfiles"));
+
+  const matches = snapshot.docs.map(item=>({
+   uid:item.id,...item.data()
+  })).filter(person=>{
+   if(person.uid === currentUser.uid) return false;
+
+   const name = getName(person,null).toLowerCase();
+   const username = String(person.username || "").toLowerCase();
+   const searchTerm = term.toLowerCase();
+
+   return name.includes(searchTerm) || username.includes(searchTerm);
+  }).slice(0,30);
+
+  if(!matches.length){
+   results.innerHTML = '<div class="status-message">No matching Netra members found.</div>';
+   return;
+  }
+
+  const resolved = await Promise.all(matches.map(async person=>{
+   const real = await getRealProfile(person.uid);
+   return {...person,...real};
+  }));
+
+  results.innerHTML = resolved.map(person=>`
+   <button class="person-result" type="button"
+    data-person-id="${escapeHTML(person.uid)}">
+
+    ${avatarMarkup(person.name,person.profileImage,"person-avatar")}
+
+    <span style="flex:1;min-width:0;text-align:left">
+     <strong>${escapeHTML(person.name)}</strong>
+     <small>${escapeHTML(person.username || "Netra member")}</small>
+    </span>
+
+    <small style="color:var(--primary);font-weight:700">Message</small>
+   </button>
+  `).join("");
+
+  results.querySelectorAll("[data-person-id]").forEach(button=>{
+   button.addEventListener("click",()=>{
+    const person = resolved.find(item=>item.uid === button.dataset.personId);
+    if(person) startConversation(person);
+   });
+  });
+
+ }catch(error){
+  console.error("NETRA people search:",error);
+  results.innerHTML = `
+   <div class="status-message">
+    Could not search members. Check publicProfiles permissions.
+   </div>`;
+ }
+}
+
+/* =================================================
+   START CONVERSATION
+================================================= */
+
+async function startConversation(personData){
+ const otherUid = personData.uid || personData.id;
+ if(!otherUid || otherUid === currentUser.uid) return;
+
+ try{
+  const realProfile = await getRealProfile(otherUid);
+
+  const name = realProfile.name || getName(personData,null);
+  const photo = realProfile.profileImage || getPhoto(personData,null);
+  const username = realProfile.username || getUsername(personData);
+
+  const participants = [currentUser.uid,otherUid].sort();
+  const chatId = participants.join("__");
+  const tools = Netra.firestore;
+
+  const chatRef = tools.doc(Netra.db,"chats",chatId);
+  const existing = await tools.getDoc(chatRef);
+
+  let unreadCount = 0;
+
+  if(!existing.exists()){
+   const myName = getName(currentProfile,currentUser);
+   const myPhoto = getPhoto(currentProfile,currentUser);
+
+   await tools.setDoc(chatRef,{
+    participants,
+    participantNames:{
+     [currentUser.uid]:myName,
+     [otherUid]:name
+    },
+    participantPhotos:{
+     [currentUser.uid]:myPhoto,
+     [otherUid]:photo
+    },
+    unreadCounts:{
+     [currentUser.uid]:0,
+     [otherUid]:0
+    },
+    lastMessage:"",
+    lastSender:"",
+    createdAt:tools.serverTimestamp(),
+    updatedAt:tools.serverTimestamp()
+   });
+
+  }else{
+   const data = existing.data();
+
+   if(!Array.isArray(data.participants) ||
+      data.participants.length !== 2 ||
+      !data.participants.includes(currentUser.uid) ||
+      !data.participants.includes(otherUid)){
+    throw new Error("Invalid conversation participants.");
+   }
+
+   await tools.updateDoc(chatRef,{
+    [`participantNames.${currentUser.uid}`]:getName(currentProfile,currentUser),
+    [`participantPhotos.${currentUser.uid}`]:getPhoto(currentProfile,currentUser)
+   });
+
+   unreadCount = Number(data.unreadCounts?.[currentUser.uid] || 0);
+  }
+
+  closePeopleModal();
+
+  await openChat(chatId,{
+   uid:otherUid,name,username,photo,unread:unreadCount
+  });
+
+ }catch(error){
+  console.error("NETRA create conversation:",error);
+  showToast("Could not start conversation: " + (error.message || "Check Firestore permissions."));
+ }
+}
+
+/* =================================================
+   REAL-TIME CONVERSATION LIST
+================================================= */
+
+function connectConversationList(){
+ const tools = Netra.firestore;
+ const chatsRef = tools.collection(Netra.db,"chats");
+
+ const chatsQuery = tools.query(
+  chatsRef,
+  tools.where("participants","array-contains",currentUser.uid)
+ );
+
+ showStatus("Loading your conversations...");
+
+ stopChatList = tools.onSnapshot(chatsQuery,snapshot=>{
+  conversations = snapshot.docs.map(item=>({
+   id:item.id,...item.data()
+  }));
+
+  conversations.sort((a,b)=>
+   (getTimestamp(b.updatedAt)?.getTime() || 0) -
+   (getTimestamp(a.updatedAt)?.getTime() || 0)
+  );
+
+  renderConversations();
+  refreshConversationProfiles().catch(console.warn);
+
+  if(activeChatId){
+   const updated = conversations.find(item=>item.id === activeChatId);
+   if(updated){
+    const person = getOtherParticipant(updated);
+    if(person){
+     activeChatUser = person;
+     setHeader(person);
+     renderProfilePanel(person);
+    }
+   }
+  }
+ },error=>{
+  console.error("NETRA CHAT PERMISSION ERROR",error.code,error.message,error);
+  showStatus("Messenger error: " + (error.code || "unknown") + " — " +
+   (error.message || "Unable to load conversations."));
+ });
+}
+
+/* =================================================
+   AUTHENTICATION CLEANUP AND RECONNECT
+================================================= */
+
+function cleanupMessenger(){
+ if(stopChatList){
+  stopChatList();
+  stopChatList = null;
+ }
+
+ stopCurrentMessages();
+ stopProfileListeners();
+
+ conversations = [];
+ activeChatId = "";
+ activeChatUser = null;
+ currentProfile = {};
+
+ Object.keys(profileCache).forEach(key=>delete profileCache[key]);
+
+ clearSelectedImage();
+
+ $("messages").classList.add("hidden");
+ $("messageForm").classList.add("hidden");
+ $("welcomeScreen").classList.remove("hidden");
+ $("messages").innerHTML = "";
+ document.body.classList.remove("chat-open");
+
+ $("activeName").textContent = "Netra Messenger";
+ $("activeStatus").textContent = "Your private communication space";
+ $("activeAvatar").textContent = "N";
+
+ resetProfilePanel();
+}
+
+async function loadOwnProfile(){
+ const tools = Netra.firestore;
+ let privateData = {};
+ let publicData = {};
+ let cachedData = {};
+
+ try{
+  const result = await tools.getDoc(tools.doc(Netra.db,"users",currentUser.uid));
+  if(result.exists()) privateData = result.data();
+ }catch(error){
+  console.warn("NETRA private profile:",error);
+ }
+
+ try{
+  const saved = localStorage.getItem(`netraUser_${currentUser.uid}`);
+  if(saved) cachedData = JSON.parse(saved);
+ }catch(error){
+  console.warn("NETRA local profile:",error);
+ }
+
+ try{
+  const result = await tools.getDoc(tools.doc(Netra.db,"publicProfiles",currentUser.uid));
+  if(result.exists()) publicData = result.data();
+ }catch(error){
+  console.warn("NETRA public profile:",error);
+ }
+
+ currentProfile = {...cachedData,...privateData,...publicData};
+
+ profileCache[currentUser.uid] = {
+  uid:currentUser.uid,
+  name:getName(currentProfile,currentUser),
+  username:getUsername(currentProfile),
+  profileImage:getPhoto(publicData) ||
+   getPhoto(privateData) ||
+   getPhoto(cachedData) ||
+   normalizePhoto(currentUser.photoURL),
+  bio:currentProfile.bio || currentProfile.about || ""
+ };
+}
+
+async function handleAuthChange(user){
+ const version = ++startupVersion;
+
+ cleanupMessenger();
+ currentUser = user || null;
+
+ if(!currentUser){
+  showStatus("Please log in to your Netra account to use Messenger.");
+  return;
+ }
+
+ try{
+  await loadOwnProfile();
+  if(version !== startupVersion || !currentUser) return;
+
+  connectConversationList();
+ }catch(error){
+  console.error("NETRA Messenger authentication:",error);
+  showStatus("Could not load your Messenger account. Please refresh the page.");
+ }
+}
+
+/* =================================================
+   EVENT LISTENERS
+================================================= */
+
+function setupEvents(){
+ $("newMessage").addEventListener("click",showPeopleModal);
+ $("findPeopleButton").addEventListener("click",showPeopleModal);
+ $("chatFindButton").addEventListener("click",showPeopleModal);
+ $("closeModal").addEventListener("click",closePeopleModal);
+
+ $("peopleModal").addEventListener("click",event=>{
+  if(event.target === $("peopleModal")) closePeopleModal();
+ });
+
+ $("peopleSearch").addEventListener("input",event=>{
+  searchPeople(event.target.value);
+ });
+
+ $("chatSearch").addEventListener("input",renderConversations);
+
+ document.querySelectorAll(".inbox-tabs button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   activeFilter = button.dataset.filter;
+
+   document.querySelectorAll(".inbox-tabs button").forEach(item=>{
+    item.classList.toggle("selected",item === button);
+   });
+
+   renderConversations();
+  });
+ });
+
+ $("messageForm").addEventListener("submit",sendMessage);
+
+ $("backButton").addEventListener("click",()=>{
+  document.body.classList.remove("chat-open");
+ });
+
+ $("messageInput").addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
+   event.preventDefault();
+   $("messageForm").requestSubmit();
+  }
+ });
+
+ $("attachButton").addEventListener("click",()=>$("imageInput").click());
+
+ $("imageInput").addEventListener("change",event=>{
+  selectImage(event.target.files?.[0]);
+ });
+
+ $("removeImage").addEventListener("click",clearSelectedImage);
+
+ document.addEventListener("keydown",event=>{
+  if(event.key === "Escape"){
+   closePeopleModal();
+   document.body.classList.remove("chat-open");
+  }
+ });
+}
+
+/* =================================================
+   WAIT FOR CENTRAL NETRA FIREBASE
+================================================= */
+
+async function waitForNetra(){
+ if(window.Netra){
+  const instance = window.Netra;
+  if(instance.authReady) await instance.authReady;
+  return instance;
+ }
+
+ await new Promise((resolve,reject)=>{
+  const timeout = setTimeout(()=>{
+   reject(new Error("NETRA central JavaScript did not load."));
+  },12000);
+
+  window.addEventListener("netraReady",()=>{
+   clearTimeout(timeout);
+   resolve();
+  },{once:true});
+ });
+
+ const instance = window.Netra;
+ if(instance?.authReady) await instance.authReady;
+ return instance;
+}
+
+/* =================================================
+   INITIALISE MESSENGER
+================================================= */
+
+async function initialiseMessenger(){
+ try{
+  Netra = await waitForNetra();
+
+  if(!Netra?.auth || !Netra?.firestore){
+   throw new Error("NETRA authentication or Firestore is unavailable.");
+  }
+
+  setupEvents();
+
+  if(!authListenerAttached){
+   authListenerAttached = true;
+
+   window.addEventListener("netraAuthChanged",event=>{
+    const user = event.detail?.user || Netra.auth.currentUser || null;
+    handleAuthChange(user);
+   });
+  }
+
+  await handleAuthChange(Netra.auth.currentUser);
+
+ }catch(error){
+  console.error("NETRA Messenger startup error:",error);
+  showStatus("Messenger could not start. Check that js/netra.js is loading correctly.");
+ }
+}
+
+initialiseMessenger();
+</script>
+</body>
+</html>

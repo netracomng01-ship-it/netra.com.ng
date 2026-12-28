@@ -1,0 +1,2015 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#635bff">
+<meta name="description" content="Connect with friends and discover people on NETRA.">
+<title>NETRA | Friends</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --primary:#635bff;
+    --blue:#1769ff;
+    --background:#f5f6fa;
+    --card:#fff;
+    --text:#182033;
+    --muted:#7b8190;
+    --border:#e6e7ed;
+    --hover:#eeeaff;
+    --search:#f1f2f6;
+    --shadow:0 8px 25px rgba(15,23,42,.05);
+    --success:#16a36a;
+    --danger:#e34d59;
+}
+
+body.dark-mode{
+    --background:#080d18;
+    --card:#111827;
+    --text:#f1f5f9;
+    --muted:#9aa6b8;
+    --border:#273247;
+    --hover:#211c3d;
+    --search:#182235;
+    --shadow:0 12px 35px rgba(0,0,0,.30);
+    color-scheme:dark;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+    background:var(--background);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    transition:background .25s,color .25s;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* NAVBAR */
+
+.navbar{
+    height:70px;
+    padding:0 30px;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-left,.nav-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    font-size:29px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    color:var(--primary);
+}
+
+.search-box{
+    width:290px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:0 15px;
+    background:var(--search);
+    color:var(--muted);
+    border:1px solid transparent;
+    border-radius:25px;
+}
+
+.search-box:focus-within{border-color:var(--primary)}
+.search-box input{
+    border:0;
+    outline:0;
+    background:transparent;
+    width:100%;
+    min-width:0;
+    color:var(--text);
+    font-size:13px;
+}
+
+.nav-icon{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:13px;
+    background:var(--search);
+    color:var(--text);
+    display:grid;
+    place-items:center;
+    font-size:16px;
+    transition:.2s;
+}
+
+.nav-icon:hover{
+    background:var(--hover);
+    color:var(--primary);
+}
+
+.profile-icon{
+    width:41px;
+    height:41px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--primary));
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-weight:800;
+    cursor:pointer;
+    overflow:hidden;
+    flex-shrink:0;
+    border:0;
+}
+
+.profile-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+
+/* LAYOUT */
+
+.container{
+    width:100%;
+    max-width:1380px;
+    margin:27px auto;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:225px minmax(0,1fr) 270px;
+    gap:23px;
+    align-items:start;
+}
+
+.sidebar,.right-card,.main-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+}
+
+.sidebar{
+    padding:13px;
+    position:sticky;
+    top:90px;
+}
+
+.side-link{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px;
+    border-radius:11px;
+    margin-bottom:4px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:650;
+    transition:.2s;
+}
+
+.side-link i{
+    width:21px;
+    text-align:center;
+    font-size:17px;
+}
+
+.side-link:hover,.side-link.active{
+    background:var(--hover);
+    color:var(--primary);
+}
+
+.main{min-width:0}
+
+/* HEADER */
+
+.page-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.page-header h1{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.page-header p{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.primary-btn,.secondary-btn,.danger-btn{
+    border:0;
+    border-radius:10px;
+    padding:11px 15px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.primary-btn{
+    background:linear-gradient(110deg,var(--blue),var(--primary));
+    color:#fff;
+}
+
+.primary-btn:hover{
+    filter:brightness(1.08);
+    transform:translateY(-1px);
+}
+
+.secondary-btn{
+    background:var(--search);
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.secondary-btn:hover{
+    background:var(--hover);
+    color:var(--primary);
+}
+
+.danger-btn{
+    background:rgba(227,77,89,.10);
+    color:var(--danger);
+    border:1px solid rgba(227,77,89,.15);
+}
+
+/* MAIN CARD */
+
+.main-card{
+    padding:20px;
+    min-width:0;
+}
+
+.tabs{
+    display:flex;
+    align-items:center;
+    gap:23px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:20px;
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+
+.tabs::-webkit-scrollbar{display:none}
+
+.tab{
+    background:none;
+    border:0;
+    padding:13px 3px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:750;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    flex-shrink:0;
+}
+
+.tab.active{
+    color:var(--primary);
+    border-color:var(--primary);
+}
+
+/* FRIEND CARDS */
+
+.friend-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.friend-card{
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--card);
+    transition:.2s;
+}
+
+.friend-card:hover{
+    border-color:rgba(99,91,255,.45);
+    box-shadow:0 6px 18px rgba(99,91,255,.07);
+}
+
+.friend-avatar{
+    width:53px;
+    height:53px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--hover);
+    color:var(--primary);
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    font-weight:800;
+    overflow:hidden;
+}
+
+.friend-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.friend-info{
+    min-width:0;
+    flex:1;
+}
+
+.friend-info h3{
+    font-size:14px;
+    font-weight:750;
+    margin-bottom:5px;
+    overflow-wrap:anywhere;
+}
+
+.friend-info p{
+    color:var(--muted);
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.friend-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:11px;
+}
+
+.friend-actions button{
+    padding:8px 10px;
+    font-size:11px;
+}
+
+/* REQUESTS */
+
+.request-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.request-card{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:13px;
+}
+
+.request-info{
+    flex:1;
+    min-width:0;
+}
+
+.request-info strong{font-size:14px}
+.request-info p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.request-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:11px;
+}
+
+.request-actions button{
+    padding:8px 12px;
+    font-size:11px;
+}
+
+/* STATES */
+
+.empty-state{
+    text-align:center;
+    padding:55px 15px;
+}
+
+.empty-icon{
+    width:78px;
+    height:78px;
+    border-radius:24px;
+    background:var(--hover);
+    color:var(--primary);
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    margin:0 auto 18px;
+}
+
+.empty-state h2{
+    font-size:19px;
+    margin-bottom:9px;
+}
+
+.empty-state p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    max-width:420px;
+    margin:0 auto 19px;
+}
+
+.loading-state{
+    text-align:center;
+    padding:48px 15px;
+    color:var(--muted);
+}
+
+.loading-state i{
+    display:block;
+    font-size:28px;
+    color:var(--primary);
+    margin-bottom:13px;
+}
+
+.section-title{
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+/* RIGHT SIDEBAR */
+
+.right-card{
+    padding:18px;
+    margin-bottom:16px;
+}
+
+.right-card h3{
+    font-size:14px;
+    margin-bottom:13px;
+}
+
+.right-empty{
+    text-align:center;
+    padding:15px 5px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.right-empty i{
+    display:block;
+    color:var(--primary);
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(5,10,25,.60);
+    backdrop-filter:blur(4px);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal.show{display:flex}
+
+.modal-content{
+    width:100%;
+    max-width:450px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:23px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.modal-header h2{font-size:20px}
+
+.close-btn{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:11px;
+    background:var(--search);
+    color:var(--text);
+}
+
+.form-group{margin-bottom:16px}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:750;
+    margin-bottom:8px;
+}
+
+.form-group input{
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--search);
+    color:var(--text);
+    outline:none;
+    font-size:14px;
+}
+
+.form-group input:focus{border-color:var(--primary)}
+
+.modal-note{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    margin-top:13px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#182033;
+    color:#fff;
+    padding:12px 20px;
+    border-radius:11px;
+    display:none;
+    z-index:3000;
+    font-size:13px;
+    max-width:90%;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+.toast.show{display:block}
+
+/* MOBILE NAV */
+
+.mobile-bottom-nav{display:none}
+
+/* TABLET */
+
+@media(max-width:1100px){
+    .container{
+        grid-template-columns:195px minmax(0,1fr);
+        gap:17px;
+        padding:0 17px;
+    }
+
+    .rightbar{display:none}
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+    body{
+        padding-bottom:calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .navbar{
+        height:62px;
+        padding:0 11px;
+        gap:8px;
+    }
+
+    .nav-left{
+        flex:1;
+        min-width:0;
+        gap:10px;
+    }
+
+    .logo{font-size:25px}
+
+    .search-box{
+        height:38px;
+        width:auto;
+        min-width:0;
+        max-width:220px;
+        flex:1;
+        padding:0 11px;
+    }
+
+    .search-box input{font-size:12px}
+    .nav-right{gap:5px}
+
+    .nav-icon{
+        width:35px;
+        height:35px;
+        border-radius:11px;
+        font-size:14px;
+    }
+
+    .profile-icon{
+        width:35px;
+        height:35px;
+    }
+
+    .container{
+        display:block;
+        width:100%;
+        max-width:100%;
+        margin:16px auto;
+        padding:0 12px;
+    }
+
+    .sidebar,.rightbar{display:none}
+    .main{width:100%;min-width:0}
+
+    .page-header{
+        align-items:center;
+        margin-bottom:15px;
+    }
+
+    .page-header h1{font-size:22px}
+    .page-header p{font-size:12px}
+
+    .page-header .primary-btn{
+        padding:10px 12px;
+        font-size:11px;
+        white-space:nowrap;
+    }
+
+    .main-card{
+        padding:13px;
+        border-radius:14px;
+    }
+
+    .tabs{
+        gap:19px;
+        margin-bottom:15px;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .tab{
+        font-size:12px;
+        padding:12px 2px;
+    }
+
+    .friend-list{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .friend-card{
+        width:100%;
+        padding:13px;
+        gap:11px;
+    }
+
+    .friend-avatar{
+        width:47px;
+        height:47px;
+        font-size:17px;
+    }
+
+    .friend-info h3{font-size:13px}
+    .friend-info p{font-size:11px}
+
+    .request-card{
+        align-items:flex-start;
+        padding:12px;
+        gap:10px;
+    }
+
+    .request-info strong{font-size:13px}
+    .request-info p{font-size:11px}
+
+    .empty-state{padding:40px 10px}
+
+    .empty-icon{
+        width:68px;
+        height:68px;
+        border-radius:20px;
+        font-size:25px;
+    }
+
+    .empty-state h2{font-size:17px}
+    .empty-state p{font-size:12px}
+    .modal-content{padding:19px}
+
+    .toast{
+        bottom:calc(88px + env(safe-area-inset-bottom));
+        width:calc(100% - 30px);
+    }
+
+    .mobile-bottom-nav{
+        display:flex;
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        height:calc(68px + env(safe-area-inset-bottom));
+        padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+        background:var(--card);
+        border-top:1px solid var(--border);
+        z-index:1500;
+        align-items:center;
+        justify-content:space-around;
+    }
+
+    .mobile-bottom-nav a{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:5px;
+        flex:1;
+        min-width:0;
+        color:var(--muted);
+        font-size:10px;
+        font-weight:650;
+    }
+
+    .mobile-bottom-nav a i{font-size:18px}
+    .mobile-bottom-nav a.active{color:var(--primary)}
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:400px){
+    .navbar{padding:0 7px}
+    .logo{font-size:22px}
+    .nav-right{gap:4px}
+
+    .nav-icon{
+        width:31px;
+        height:31px;
+        font-size:12px;
+    }
+
+    .profile-icon{
+        width:31px;
+        height:31px;
+    }
+
+    .search-box{
+        padding:0 8px;
+        gap:7px;
+    }
+
+    .search-box input{font-size:11px}
+    .container{padding:0 9px}
+    .page-header h1{font-size:20px}
+    .main-card{padding:10px}
+    .friend-card{padding:10px}
+    .friend-actions{gap:6px}
+    .friend-actions button{padding:8px 9px}
+}
+
+@media(max-width:340px){
+    .nav-icon[title="Settings"]{display:none}
+    .search-box{max-width:105px}
+
+    .page-header{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .page-header .primary-btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <a class="logo" href="homepage.html" aria-label="NETRA Home">netra</a>
+
+        <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search"
+                placeholder="Search friends..."
+                autocomplete="off"
+                aria-label="Search friends">
+        </label>
+    </div>
+
+    <div class="nav-right">
+        <button class="nav-icon" title="Home" aria-label="Home" onclick="goHome()">
+            <i class="fa-solid fa-house"></i>
+        </button>
+
+        <button class="nav-icon" title="Messenger" aria-label="Messenger" onclick="goMessenger()">
+            <i class="fa-solid fa-message"></i>
+        </button>
+
+        <button class="nav-icon" id="themeToggle" title="Change theme"
+            aria-label="Change theme" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button class="nav-icon" title="Settings" aria-label="Settings" onclick="goSettings()">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <button class="profile-icon" title="Profile" aria-label="Open profile"
+            onclick="goProfile()" id="profileInitial">
+            <img id="profilePhoto" src="" alt="Profile photo">
+            <span id="profileLetter">N</span>
+        </button>
+    </div>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <a class="side-link" href="homepage.html">
+            <i class="fa-solid fa-house"></i><span>Home</span>
+        </a>
+
+        <a class="side-link active" href="friendspage.html">
+            <i class="fa-solid fa-user-group"></i><span>Friends</span>
+        </a>
+
+        <a class="side-link" href="videos.html">
+            <i class="fa-solid fa-circle-play"></i><span>NETRATUBE</span>
+        </a>
+
+        <a class="side-link" href="reelspage.html">
+            <i class="fa-solid fa-clapperboard"></i><span>Reels</span>
+        </a>
+
+        <a class="side-link" href="messagner.html">
+            <i class="fa-solid fa-message"></i><span>Messenger</span>
+        </a>
+
+        <a class="side-link" href="storepage.html">
+            <i class="fa-solid fa-store"></i><span>Store</span>
+        </a>
+
+        <a class="side-link" href="group page.html">
+            <i class="fa-solid fa-people-group"></i><span>Groups</span>
+        </a>
+
+        <a class="side-link" href="newspage.html">
+            <i class="fa-solid fa-newspaper"></i><span>News feed</span>
+        </a>
+
+        <a class="side-link" href="profile page.html">
+            <i class="fa-solid fa-circle-user"></i><span>Profile</span>
+        </a>
+
+        <a class="side-link" href="settings.html">
+            <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+    </aside>
+
+    <main class="main">
+
+        <div class="page-header">
+            <div>
+                <h1>Friends</h1>
+                <p>Connect with people and build your NETRA community.</p>
+            </div>
+
+            <button class="primary-btn" onclick="openFindModal()">
+                <i class="fa-solid fa-user-plus"></i>
+                Find Friends
+            </button>
+        </div>
+
+        <div class="main-card">
+
+            <div class="tabs" role="tablist" aria-label="Friend categories">
+                <button class="tab active" data-tab="all"
+                    onclick="selectTab('all')">All Friends</button>
+
+                <button class="tab" data-tab="requests"
+                    onclick="selectTab('requests')">Requests</button>
+
+                <button class="tab" data-tab="sent"
+                    onclick="selectTab('sent')">Sent Requests</button>
+
+                <button class="tab" data-tab="suggestions"
+                    onclick="selectTab('suggestions')">Suggestions</button>
+            </div>
+
+            <div id="friendsContent" aria-live="polite">
+                <div class="loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Connecting to NETRA...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="rightbar">
+        <div class="right-card">
+            <h3><i class="fa-solid fa-signal"></i> Friends Online</h3>
+            <div class="right-empty">
+                <i class="fa-solid fa-user-clock"></i>
+                <p>Online friends will appear here when NETRA presence tracking is available.</p>
+            </div>
+        </div>
+
+        <div class="right-card">
+            <h3><i class="fa-solid fa-user-plus"></i> Friend Requests</h3>
+            <div class="right-empty">
+                <i class="fa-solid fa-inbox"></i>
+                <p>Your incoming friend requests appear in the Requests tab.</p>
+            </div>
+        </div>
+
+        <div class="right-card">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> People You May Know</h3>
+            <div class="right-empty">
+                <i class="fa-solid fa-users"></i>
+                <p>Discover people and connect with them on NETRA.</p>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<!-- FIND FRIENDS MODAL -->
+
+<div class="modal" id="findModal" role="dialog"
+    aria-modal="true" aria-labelledby="findModalTitle">
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="findModalTitle">Find Friends</h2>
+
+            <button class="close-btn" onclick="closeFindModal()" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="findForm">
+            <div class="form-group">
+                <label for="personName">Person's Name or Username</label>
+
+                <input id="personName" type="text"
+                    maxlength="60"
+                    placeholder="Enter name or username"
+                    autocomplete="off" required>
+            </div>
+
+            <button class="primary-btn" id="findSubmitButton" type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search NETRA
+            </button>
+        </form>
+
+        <p class="modal-note">
+            Search for existing NETRA accounts and send a friend request to connect.
+        </p>
+    </div>
+</div>
+
+<!-- MOBILE NAVIGATION -->
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="homepage.html">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+    </a>
+
+    <a href="friendspage.html" class="active">
+        <i class="fa-solid fa-user-group"></i><span>Friends</span>
+    </a>
+
+    <a href="videos.html">
+        <i class="fa-solid fa-circle-play"></i><span>Videos</span>
+    </a>
+
+    <a href="messagner.html">
+        <i class="fa-solid fa-message"></i><span>Messages</span>
+    </a>
+
+    <a href="profile page.html">
+        <i class="fa-solid fa-circle-user"></i><span>Profile</span>
+    </a>
+
+    <a href="group page.html">
+        <i class="fa-solid fa-people-group"></i><span>Groups</span>
+    </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* =====================================================
+   NETRA FRIENDS PAGE
+===================================================== */
+
+let activeTab = "all";
+let currentUser = null;
+let searchResults = [];
+let searchMode = false;
+let startupStarted = false;
+let toastTimer = null;
+let friendDataRequest = 0;
+let actionInProgress = new Set();
+
+let friendData = {
+    friends: [],
+    requests: [],
+    sent: [],
+    suggestions: []
+};
+
+/* HELPERS */
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function showToast(message){
+    const toast = document.getElementById("toast");
+    if(!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },3000);
+}
+
+function getPersonName(person){
+    return person?.name || person?.displayName ||
+        person?.username || "NETRA Member";
+}
+
+function getPersonPhoto(person){
+    return person?.profileImage ||
+        person?.photoURL || "";
+}
+
+function getPersonId(person){
+    return person?.uid || person?.id || "";
+}
+
+function getPersonUsername(person){
+    return person?.username
+        ? "@" + escapeHTML(person.username)
+        : "NETRA Member";
+}
+
+function getInitial(name){
+    return String(name || "N").trim().charAt(0).toUpperCase() || "N";
+}
+
+function getFriendPerson(item){
+    return item?.person || item || {};
+}
+
+function getAvatarHTML(person){
+    const name = escapeHTML(getPersonName(person));
+    const photo = getPersonPhoto(person);
+
+    if(photo){
+        return `
+            <div class="friend-avatar">
+                <img src="${escapeHTML(photo)}"
+                    alt="${name}"
+                    loading="lazy"
+                    onerror="this.remove()">
+            </div>
+        `;
+    }
+
+    return `
+        <div class="friend-avatar">${escapeHTML(getInitial(name))}</div>
+    `;
+}
+
+function getFriendsAPI(){
+    return window.Netra?.friends || null;
+}
+
+/* NAVIGATION */
+
+function goHome(){
+    location.href = "homepage.html";
+}
+
+function goMessenger(){
+    location.href = "messagner.html";
+}
+
+function goSettings(){
+    location.href = "settings.html";
+}
+
+function goProfile(){
+    location.href = "profile page.html";
+}
+
+/* THEME */
+
+function applyTheme(){
+    const dark = localStorage.getItem("netra-theme") === "dark";
+
+    document.body.classList.toggle("dark-mode",dark);
+
+    const toggle = document.getElementById("themeToggle");
+
+    if(toggle){
+        toggle.innerHTML = dark
+            ? '<i class="fa-solid fa-sun"></i>'
+            : '<i class="fa-solid fa-moon"></i>';
+
+        toggle.setAttribute(
+            "aria-label",
+            dark ? "Switch to light theme" : "Switch to dark theme"
+        );
+    }
+}
+
+function toggleTheme(){
+    const dark = !document.body.classList.contains("dark-mode");
+
+    localStorage.setItem("netra-theme",dark ? "dark" : "light");
+    applyTheme();
+}
+
+applyTheme();
+
+window.addEventListener("storage",event => {
+    if(event.key === "netra-theme") applyTheme();
+});
+
+/* PROFILE PHOTO */
+
+function loadProfilePhoto(){
+    const image = document.getElementById("profilePhoto");
+    const letter = document.getElementById("profileLetter");
+
+    if(!image || !letter) return;
+
+    let photo = currentUser?.photoURL ||
+        currentUser?.profileImage || "";
+
+    let name = currentUser?.displayName ||
+        currentUser?.name ||
+        currentUser?.username || "N";
+
+    if(currentUser?.uid){
+        try{
+            const cached = JSON.parse(
+                localStorage.getItem("netraUser_" + currentUser.uid) || "{}"
+            );
+
+            photo = cached.profileImage || photo;
+            name = cached.name || cached.username || name;
+        }catch(error){
+            console.warn("NETRA profile cache error:",error);
+        }
+    }
+
+    letter.textContent = getInitial(name);
+
+    if(photo){
+        image.src = photo;
+        image.style.display = "block";
+        letter.style.display = "none";
+
+        image.onerror = () => {
+            image.style.display = "none";
+            letter.style.display = "grid";
+        };
+    }else{
+        image.removeAttribute("src");
+        image.style.display = "none";
+        letter.style.display = "grid";
+    }
+}
+
+window.addEventListener("focus",loadProfilePhoto);
+window.addEventListener("pageshow",loadProfilePhoto);
+
+window.addEventListener("storage",event => {
+    if(!event.key || event.key.startsWith("netraUser_")){
+        loadProfilePhoto();
+    }
+});
+
+/* TABS */
+
+function updateTabs(){
+    document.querySelectorAll(".tab").forEach(tab => {
+        const active = tab.dataset.tab === activeTab;
+
+        tab.classList.toggle("active",active);
+        tab.setAttribute("aria-selected",String(active));
+    });
+}
+
+function selectTab(tab){
+    activeTab = tab;
+    searchMode = false;
+
+    updateTabs();
+    renderFriends();
+}
+
+/* MODAL */
+
+function openFindModal(){
+    if(!currentUser){
+        showToast("Please sign in to find friends.");
+        return;
+    }
+
+    document.getElementById("findModal").classList.add("show");
+
+    setTimeout(() => {
+        document.getElementById("personName").focus();
+    },100);
+}
+
+function closeFindModal(){
+    document.getElementById("findModal").classList.remove("show");
+}
+
+document.getElementById("findModal").addEventListener("click",event => {
+    if(event.target.id === "findModal"){
+        closeFindModal();
+    }
+});
+
+document.addEventListener("keydown",event => {
+    if(event.key === "Escape"){
+        closeFindModal();
+    }
+});
+
+/* SEARCH PROFILES */
+
+document.getElementById("findForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    const searchTerm = document.getElementById("personName").value.trim();
+    const submitButton = document.getElementById("findSubmitButton");
+    const api = getFriendsAPI();
+
+    if(!searchTerm) return;
+
+    if(!currentUser){
+        showToast("Please sign in first.");
+        return;
+    }
+
+    if(!api?.searchPublicProfiles){
+        showToast("NETRA Friends service is not ready.");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+
+    try{
+        const results = await api.searchPublicProfiles(searchTerm);
+
+        searchResults = Array.isArray(results)
+            ? results.filter(person =>
+                getPersonId(person) &&
+                getPersonId(person) !== currentUser.uid
+            )
+            : [];
+
+        if(!searchResults.length){
+            showToast("No matching NETRA profile found.");
+            return;
+        }
+
+        closeFindModal();
+        searchMode = true;
+        renderSearchResults();
+
+    }catch(error){
+        console.error("NETRA profile search error:",error);
+        showToast(error.message || "Could not search for people.");
+
+    }finally{
+        submitButton.disabled = false;
+        submitButton.innerHTML =
+            '<i class="fa-solid fa-magnifying-glass"></i> Search NETRA';
+    }
+});
+
+/* SEARCH RESULTS */
+
+function renderSearchResults(){
+    const content = document.getElementById("friendsContent");
+    if(!content) return;
+
+    content.innerHTML = `
+        <h2 class="section-title">Search Results</h2>
+
+        <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">
+            Select a person to send a friend request.
+        </p>
+
+        <div class="friend-list">
+            ${searchResults.map(person => {
+                const uid = escapeHTML(getPersonId(person));
+
+                return `
+                    <div class="friend-card">
+                        ${getAvatarHTML(person)}
+
+                        <div class="friend-info">
+                            <h3>${escapeHTML(getPersonName(person))}</h3>
+                            <p>${getPersonUsername(person)}</p>
+
+                            <div class="friend-actions">
+                                <button class="primary-btn"
+                                    onclick="sendRequestToPersonById('${uid}')">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                    Add Friend
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+
+        <button class="secondary-btn" style="margin-top:18px;"
+            onclick="backFromSearch()">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Friends
+        </button>
+    `;
+}
+
+function backFromSearch(){
+    searchMode = false;
+    renderFriends();
+}
+
+/* ACTION LOCK */
+
+function lockAction(key){
+    if(actionInProgress.has(key)) return false;
+
+    actionInProgress.add(key);
+    return true;
+}
+
+function unlockAction(key){
+    actionInProgress.delete(key);
+}
+
+/* SEND REQUEST */
+
+async function sendRequestToPersonById(uid){
+    const api = getFriendsAPI();
+
+    if(!currentUser){
+        showToast("Please sign in first.");
+        return;
+    }
+
+    if(!uid || uid === currentUser.uid){
+        showToast("You cannot add yourself.");
+        return;
+    }
+
+    if(!api?.sendFriendRequest){
+        showToast("NETRA Friends service is unavailable.");
+        return;
+    }
+
+    const key = "send_" + uid;
+    if(!lockAction(key)) return;
+
+    try{
+        await api.sendFriendRequest(uid);
+
+        showToast("Friend request sent successfully.");
+
+        activeTab = "sent";
+        searchMode = false;
+        updateTabs();
+
+        await refreshFriendData();
+
+    }catch(error){
+        console.error("NETRA send request error:",error);
+        showToast(error.message || "Could not send friend request.");
+
+    }finally{
+        unlockAction(key);
+    }
+}
+
+/* LOAD FRIEND DATA */
+
+async function refreshFriendData(){
+    const api = getFriendsAPI();
+
+    if(!currentUser || !api) return;
+
+    const content = document.getElementById("friendsContent");
+    const requestNumber = ++friendDataRequest;
+
+    if(!content) return;
+
+    try{
+        const [
+            friends,
+            requests,
+            sent,
+            suggestions
+        ] = await Promise.all([
+            api.getFriends(),
+            api.getIncomingFriendRequests(),
+            api.getSentFriendRequests(),
+            api.getFriendSuggestions()
+        ]);
+
+        if(requestNumber !== friendDataRequest) return;
+
+        friendData = {
+            friends:Array.isArray(friends) ? friends : [],
+            requests:Array.isArray(requests) ? requests : [],
+            sent:Array.isArray(sent) ? sent : [],
+            suggestions:Array.isArray(suggestions) ? suggestions : []
+        };
+
+        if(!searchMode) renderFriends();
+
+    }catch(error){
+        console.error("NETRA Friends loading error:",error);
+
+        if(requestNumber !== friendDataRequest) return;
+
+        content.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h2>Unable to Load Friends</h2>
+
+                <p>
+                    NETRA could not load your friend information.
+                    Check your internet connection and Firebase permissions.
+                </p>
+
+                <button class="primary-btn" onclick="refreshFriendData()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Try Again
+                </button>
+            </div>
+        `;
+    }
+}
+
+/* RENDER FRIENDS */
+
+function renderFriends(){
+    const content = document.getElementById("friendsContent");
+    if(!content) return;
+
+    if(searchMode){
+        renderSearchResults();
+        return;
+    }
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const filterPerson = item => {
+        const person = getFriendPerson(item);
+
+        const name = getPersonName(person).toLowerCase();
+        const username = String(person.username || "").toLowerCase();
+
+        return name.includes(search) || username.includes(search);
+    };
+
+    let list = [];
+    let emptyTitle = "";
+    let emptyMessage = "";
+    let emptyIcon = "fa-user-group";
+
+    switch(activeTab){
+        case "all":
+            list = friendData.friends.filter(filterPerson);
+            emptyTitle = "Build Your NETRA Circle";
+            emptyMessage = "You don't have any friends yet. Find people you know and start building your community.";
+            break;
+
+        case "requests":
+            list = friendData.requests.filter(filterPerson);
+            emptyTitle = "No Friend Requests";
+            emptyMessage = "You don't have any pending friend requests right now.";
+            emptyIcon = "fa-user-clock";
+            break;
+
+        case "sent":
+            list = friendData.sent.filter(filterPerson);
+            emptyTitle = "No Sent Requests";
+            emptyMessage = "Friend requests you send will appear here.";
+            emptyIcon = "fa-paper-plane";
+            break;
+
+        case "suggestions":
+            list = friendData.suggestions.filter(filterPerson);
+            emptyTitle = "No Suggestions Yet";
+            emptyMessage = "People you may know will appear here.";
+            emptyIcon = "fa-users";
+            break;
+    }
+
+    if(!list.length){
+        if(search){
+            emptyTitle = "No Results Found";
+            emptyMessage = "Try searching with another name or username.";
+            emptyIcon = "fa-magnifying-glass";
+        }
+
+        content.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid ${emptyIcon}"></i>
+                </div>
+
+                <h2>${emptyTitle}</h2>
+                <p>${emptyMessage}</p>
+
+                ${activeTab === "all" && !search ? `
+                    <button class="primary-btn" onclick="openFindModal()">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Find Friends
+                    </button>
+                ` : ""}
+            </div>
+        `;
+        return;
+    }
+
+    /* ALL FRIENDS */
+
+    if(activeTab === "all"){
+        content.innerHTML = `
+            <div class="friend-list">
+                ${list.map(friend => {
+                    const person = getFriendPerson(friend);
+                    const uid = escapeHTML(getPersonId(person));
+                    const friendshipId = escapeHTML(friend.id || "");
+
+                    return `
+                        <div class="friend-card">
+                            ${getAvatarHTML(person)}
+
+                            <div class="friend-info">
+                                <h3>${escapeHTML(getPersonName(person))}</h3>
+
+                                <p>
+                                    <i class="fa-solid fa-user-check"></i>
+                                    Friend on NETRA
+                                </p>
+
+                                <div class="friend-actions">
+                                    <button class="primary-btn"
+                                        onclick="messageFriend('${uid}')">
+                                        <i class="fa-solid fa-message"></i>
+                                        Message
+                                    </button>
+
+                                    <button class="secondary-btn"
+                                        onclick="removeFriend('${friendshipId}')">
+                                        <i class="fa-solid fa-user-minus"></i>
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+        return;
+    }
+
+    /* INCOMING REQUESTS */
+
+    if(activeTab === "requests"){
+        content.innerHTML = `
+            <div class="request-list">
+                ${list.map(friend => {
+                    const person = getFriendPerson(friend);
+                    const id = escapeHTML(friend.id || "");
+
+                    return `
+                        <div class="request-card">
+                            ${getAvatarHTML(person)}
+
+                            <div class="request-info">
+                                <strong>${escapeHTML(getPersonName(person))}</strong>
+                                <p>Sent you a friend request</p>
+
+                                <div class="request-actions">
+                                    <button class="primary-btn"
+                                        onclick="acceptRequest('${id}')">
+                                        <i class="fa-solid fa-check"></i>
+                                        Accept
+                                    </button>
+
+                                    <button class="secondary-btn"
+                                        onclick="declineRequest('${id}')">
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Decline
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+        return;
+    }
+
+    /* SENT REQUESTS */
+
+    if(activeTab === "sent"){
+        content.innerHTML = `
+            <div class="request-list">
+                ${list.map(friend => {
+                    const person = getFriendPerson(friend);
+                    const id = escapeHTML(friend.id || "");
+
+                    return `
+                        <div class="request-card">
+                            ${getAvatarHTML(person)}
+
+                            <div class="request-info">
+                                <strong>${escapeHTML(getPersonName(person))}</strong>
+                                <p>
+                                    <i class="fa-solid fa-clock"></i>
+                                    Friend request sent · Pending
+                                </p>
+
+                                <div class="request-actions">
+                                    <button class="danger-btn"
+                                        onclick="cancelRequest('${id}')">
+                                        <i class="fa-solid fa-ban"></i>
+                                        Cancel Request
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+        return;
+    }
+
+    /* SUGGESTIONS */
+
+    if(activeTab === "suggestions"){
+        content.innerHTML = `
+            <div class="friend-list">
+                ${list.map(person => {
+                    const uid = escapeHTML(getPersonId(person));
+
+                    return `
+                        <div class="friend-card">
+                            ${getAvatarHTML(person)}
+
+                            <div class="friend-info">
+                                <h3>${escapeHTML(getPersonName(person))}</h3>
+                                <p>${getPersonUsername(person)}</p>
+
+                                <div class="friend-actions">
+                                    <button class="primary-btn"
+                                        onclick="sendRequestToPersonById('${uid}')">
+                                        <i class="fa-solid fa-user-plus"></i>
+                                        Add Friend
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
+    }
+}
+
+/* ACCEPT REQUEST */
+
+async function acceptRequest(id){
+    const api = getFriendsAPI();
+    const key = "accept_" + id;
+
+    if(!id || !api?.acceptFriendRequest) return;
+    if(!lockAction(key)) return;
+
+    try{
+        await api.acceptFriendRequest(id);
+        showToast("Friend request accepted.");
+        await refreshFriendData();
+
+    }catch(error){
+        console.error("NETRA accept request error:",error);
+        showToast(error.message || "Could not accept friend request.");
+
+    }finally{
+        unlockAction(key);
+    }
+}
+
+/* DECLINE REQUEST */
+
+async function declineRequest(id){
+    const api = getFriendsAPI();
+    const key = "decline_" + id;
+
+    if(!id || !api?.declineFriendRequest) return;
+    if(!lockAction(key)) return;
+
+    try{
+        await api.declineFriendRequest(id);
+        showToast("Friend request declined.");
+        await refreshFriendData();
+
+    }catch(error){
+        console.error("NETRA decline request error:",error);
+        showToast(error.message || "Could not decline request.");
+
+    }finally{
+        unlockAction(key);
+    }
+}
+
+/* CANCEL REQUEST */
+
+async function cancelRequest(id){
+    const api = getFriendsAPI();
+    const key = "cancel_" + id;
+
+    if(!id || !api?.cancelFriendRequest) return;
+    if(!lockAction(key)) return;
+
+    try{
+        await api.cancelFriendRequest(id);
+        showToast("Friend request cancelled.");
+        await refreshFriendData();
+
+    }catch(error){
+        console.error("NETRA cancel request error:",error);
+        showToast(error.message || "Could not cancel request.");
+
+    }finally{
+        unlockAction(key);
+    }
+}
+
+/* REMOVE FRIEND */
+
+async function removeFriend(id){
+    const api = getFriendsAPI();
+    const key = "remove_" + id;
+
+    if(!id || !api?.removeFriend) return;
+
+    if(!confirm("Are you sure you want to remove this friend?")){
+        return;
+    }
+
+    if(!lockAction(key)) return;
+
+    try{
+        await api.removeFriend(id);
+        showToast("Friend removed successfully.");
+        await refreshFriendData();
+
+    }catch(error){
+        console.error("NETRA remove friend error:",error);
+        showToast(error.message || "Could not remove friend.");
+
+    }finally{
+        unlockAction(key);
+    }
+}
+
+/* MESSAGE FRIEND */
+
+function messageFriend(uid){
+    if(!uid){
+        showToast("Friend information could not be found.");
+        return;
+    }
+
+    const friend = friendData.friends.find(item => {
+        return getPersonId(getFriendPerson(item)) === uid;
+    });
+
+    if(!friend){
+        showToast("Friend information could not be found.");
+        return;
+    }
+
+    const person = getFriendPerson(friend);
+
+    localStorage.setItem("netraOpenChatWith",uid);
+    localStorage.setItem("netraOpenChatName",getPersonName(person));
+
+    location.href = "messagner.html";
+}
+
+/* SEARCH FILTER */
+
+document.getElementById("searchInput").addEventListener("input",() => {
+    if(searchMode){
+        searchMode = false;
+    }
+
+    renderFriends();
+});
+
+/* AUTHENTICATION */
+
+async function startFriendsPage(){
+    if(startupStarted) return;
+    startupStarted = true;
+
+    const content = document.getElementById("friendsContent");
+
+    try{
+        if(!window.Netra?.auth){
+            throw new Error("NETRA Firebase service is not available.");
+        }
+
+        if(window.Netra.authReady){
+            await window.Netra.authReady;
+        }
+
+        if(typeof window.Netra.watchLoginStatus !== "function"){
+            throw new Error("NETRA login listener is unavailable. Check js/netra.js.");
+        }
+
+        window.Netra.watchLoginStatus(async user => {
+            const previousUid = currentUser?.uid || null;
+            const nextUid = user?.uid || null;
+
+            currentUser = user || null;
+            friendDataRequest++;
+
+            loadProfilePhoto();
+
+            if(!user){
+                searchMode = false;
+
+                friendData = {
+                    friends:[],
+                    requests:[],
+                    sent:[],
+                    suggestions:[]
+                };
+
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <h2>Sign In to NETRA</h2>
+
+                        <p>
+                            Sign in to find friends, manage requests
+                            and connect with people.
+                        </p>
+
+                        <a href="index.html" class="primary-btn">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Sign In
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            if(previousUid !== nextUid){
+                searchMode = false;
+                activeTab = "all";
+                updateTabs();
+            }
+
+            await refreshFriendData();
+        });
+
+    }catch(error){
+        console.error("NETRA Friends startup error:",error);
+
+        content.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h2>NETRA Connection Error</h2>
+
+                <p>${escapeHTML(error.message || "NETRA could not connect.")}</p>
+
+                <button class="primary-btn" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh Page
+                </button>
+            </div>
+        `;
+    }
+}
+
+/* REFRESH WHEN RETURNING TO PAGE */
+
+window.addEventListener("focus",() => {
+    if(currentUser && !searchMode){
+        refreshFriendData();
+    }
+});
+
+document.addEventListener("visibilitychange",() => {
+    if(!document.hidden && currentUser && !searchMode){
+        refreshFriendData();
+    }
+});
+
+/* NETRA INITIALIZATION */
+
+window.addEventListener("netraReady",startFriendsPage);
+
+if(window.Netra){
+    startFriendsPage();
+}
+
+</script>
+
+<script type="module" src="js/netra.js"></script>
+
+</body>
+</html>
